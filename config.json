@@ -1,0 +1,54 @@
+{
+  "_note": "Tous les seuils sont sans dimension : ils ne dépendent ni de la résolution, ni de la distance à la caméra, ni de la taille de la personne. Les valeurs mesurées s'affichent en direct à l'écran pour permettre le réglage.",
+
+  "model": "models/pose_landmarker_full.task",
+  "min_confidence": 0.5,
+
+  "squat": {
+    "_": "profondeur : 0.0 = bassin à hauteur de genou (la parallèle), 1.0 = bassin à hauteur de cheville (fesses au sol). 0.80 exigeait un squat complet fesses au sol et ne se déclenchait jamais ; 0.12 correspond à un squat sous la parallèle. Le panneau affiche la meilleure profondeur atteinte : c'est la valeur à viser pour régler cette cible.",
+    "stand_knee_angle": 158.0,
+    "squat_knee_angle": 138.0,
+    "target_depth": 0.12,
+    "cue_repeat_s": 1.6,
+    "max_torso_tilt": 70.0
+  },
+
+  "pickup": {
+    "_": "Flexion avant : jambes tendues, buste basculé, tête descendue vers le bassin. torso_tilt_min s'applique à la bascule 3D (profondeur incluse) — la bascule 2D est inutilisable face à la caméra, où se pencher vers l'objectif écrase le buste en un point.",
+    "torso_tilt_min": 45.0,
+    "knee_angle_min": 130.0,
+    "head_drop_min": -0.15,
+    "hold_s": 0.30,
+    "release_s": 0.9
+  },
+
+  "foot_inspect": {
+    "_": "Appui sur une jambe, autre pied relevé (image de référence). foot_lift_min est rapporté à la longueur de jambe ; les angles sont en degrés. head_to_foot_max n'est qu'un garde-fou large : dans cette posture la tête reste loin du pied.",
+    "foot_lift_min": 0.18,
+    "raised_knee_max": 120.0,
+    "support_knee_min": 150.0,
+    "head_to_foot_max": 3.5,
+    "hold_s": 0.45,
+    "release_s": 1.0
+  },
+
+  "audio": {
+    "folder": "audio",
+    "volume": 1.0,
+    "files": {
+      "squat_cue": "squat_cue.mp3",
+      "squat_deep": "squat_deep.mp3",
+      "squat_rep": "squat_rep.mp3",
+      "pickup": "pickup.mp3",
+      "foot_inspect": "foot_inspect.mp3"
+    },
+    "_cooldown": "Délai minimal entre deux lectures d'une même ligne. Relevé automatiquement à la durée du fichier s'il est plus court — sinon le son redémarrerait avant sa fin.",
+    "cooldown_s": {
+      "squat_cue": 2.0,
+      "squat_deep": 10.0,
+      "squat_rep": 8.0,
+      "pickup": 30.0,
+      "foot_inspect": 12.0
+    }
+  }
+}

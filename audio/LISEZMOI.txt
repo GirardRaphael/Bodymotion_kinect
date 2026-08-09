@@ -1,0 +1,30 @@
+LIGNES VOCALES
+==============
+
+Deposez vos MP3 ici, avec exactement ces noms :
+
+  squat_cue.mp3       joue en boucle pendant le squat tant que la personne
+                      n'est PAS assez basse. S'arrete des que la profondeur
+                      cible est atteinte. Gardez-la courte (1 a 2 s), elle se
+                      repete toutes les 1,6 s.
+
+  squat_deep.mp3      une seule fois, au moment ou les fesses atteignent la
+                      hauteur cible.
+
+  squat_rep.mp3       a la remontee complete, quand la repetition est comptee.
+                      Optionnel : supprimez le fichier si vous n'en voulez pas.
+
+  pickup.mp3          quand la personne ramasse un objet au sol.
+
+  foot_inspect.mp3    quand la personne regarde la semelle de son pied.
+
+Formats acceptes : MP3, OGG, WAV. Le MP3 est lu par pygame.mixer.
+
+Reglages dans ../config.json, section "audio" :
+  volume         0.0 a 1.0
+  cooldown_s     delai minimal entre deux lectures d'une meme ligne
+  files          pour renommer un fichier sans renommer sur le disque
+
+Le programme fonctionne SANS ces fichiers : les evenements s'affichent a
+l'ecran et dans la console, ce qui permet de regler les seuils de detection
+avant d'enregistrer les voix. Un fichier manquant est signale au lancement.

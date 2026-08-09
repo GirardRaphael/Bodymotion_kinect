@@ -1,0 +1,8 @@
+mediapipe
+opencv-contrib-python
+numpy
+pygame
+
+# Capteur de profondeur (Asus Xtion, PrimeSense Carmine, Kinect v1).
+# Nécessite aussi le SDK OpenNI2 installé sur la machine — voir le README.
+primesense

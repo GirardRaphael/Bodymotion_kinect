@@ -1,0 +1,32 @@
+# --- Modèle de pose ---------------------------------------------------------
+# pose_landmarker_full.task pèse ~9 Mo et se retélécharge en une commande.
+# Voir le README.
+models/*.task
+
+# --- Lignes vocales ---------------------------------------------------------
+# Les MP3 fournis par l'utilisateur ne sont pas redistribuables.
+audio/*.mp3
+audio/*.ogg
+audio/*.wav
+!audio/LISEZMOI.txt
+
+# --- Sorties ----------------------------------------------------------------
+*.mp4
+*.avi
+captures/
+docs/*.png
+!docs/*.jpg
+
+# --- Python -----------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Système ----------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
